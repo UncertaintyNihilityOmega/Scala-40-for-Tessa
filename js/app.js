@@ -555,7 +555,9 @@ function showHome() {
   ui.home = true;
   const live = G && !G.over && !(G.roundOver && G.result && G.result.over);
   const saved = ui.saved && (!G || G.over) ? ui.saved : null;
-  sheet(`<div class="brand"><div class="fan">${[C(0), C(14 + 12), C(104), C(39 + 10), C(13)].map(c => cardHTML(c)).join('')}</div><h2>Scala 40</h2><p class="sub">${esc(tx('tagline'))}</p></div>
+  sheet(`<a class="hublink" href="./">← Board Games with Tessa</a>
+  <nav class="gswitch" aria-label="Game"><a class="on" aria-current="page">Scala 40</a><a href="machiavelli.html">Machiavelli</a></nav>
+  <div class="brand"><div class="fan">${[C(0), C(14 + 12), C(104), C(39 + 10), C(13)].map(c => cardHTML(c)).join('')}</div><h2>Scala 40</h2><p class="sub">${esc(tx('tagline'))}</p></div>
   ${live ? `<button class="btn big go" data-a="close">${esc(tx('back_to_game'))}</button>` : ''}
   ${saved ? `<button class="btn big go" data-a="resume">${esc(tx('continue_game', { n: saved.round }))}<small>${esc(saved.names || '')}</small></button>` : ''}
   <div class="modes">

@@ -27,7 +27,9 @@ const Net = {
   },
   newCode() { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return 'scala-' + s; },
   short(code) { return String(code || '').replace(/^scala-/, ''); },
-  peerId(code) { return 'scala40-tessa-' + this.short(code); },
+  // Each game has its own room names on the broker, so codes never clash between games.
+  peerPrefix: 'scala40-tessa-',
+  peerId(code) { return this.peerPrefix + this.short(code); },
   inviteLink(code) {
     const u = new URL(location.href); u.search = ''; u.hash = 'join=' + this.short(code || this.code);
     return u.href;

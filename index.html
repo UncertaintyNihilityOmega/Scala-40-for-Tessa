@@ -3,51 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scala 40</title>
-<meta name="description" content="Scala 40 — the Italian rummy. Play against the computer, pass and play, or online with friends by sharing a link.">
+<title>Board Games with Tessa</title>
+<meta name="description" content="Italian card games in the browser: Scala 40 and Machiavelli. Play the computer, pass and play, or online with friends by sharing a link.">
 <meta name="theme-color" content="#145234">
-<meta property="og:title" content="Scala 40">
-<meta property="og:description" content="Come play Scala 40 with me — the Italian rummy, right in the browser.">
+<meta property="og:title" content="Board Games with Tessa">
+<meta property="og:description" content="Come play Scala 40 or Machiavelli with me, right in the browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
+<script>
+  // Invite links from before the games had their own pages were Scala 40 invites.
+  if (/[#&]join=/.test(location.hash)) location.replace('scala40.html' + location.hash);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- Italian suits: spade (swords), coppe (cups), denari (coins), bastoni (clubs) -->
-    <symbol id="it0" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.2 3.2v10H9.8v-10z"/><rect fill="currentColor" x="5.5" y="14.6" width="13" height="2.4" rx="1.2"/><rect fill="currentColor" x="10.9" y="17" width="2.2" height="3.6"/><circle fill="currentColor" cx="12" cy="21.6" r="1.6"/></symbol>
-    <symbol id="it1" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 3.5h15c0 6-3.2 9.6-7.5 9.6S4.5 9.5 4.5 3.5z"/><rect fill="currentColor" x="10.9" y="12.8" width="2.2" height="5"/><path fill="currentColor" d="M6.5 21.5c0-2.2 2.4-3.6 5.5-3.6s5.5 1.4 5.5 3.6z"/></symbol>
-    <symbol id="it2" viewBox="0 0 24 24"><circle fill="currentColor" cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#fff6dc" stroke-width="1.6"/><path fill="#fff6dc" d="M12 8.2l1.1 2.7 2.7 1.1-2.7 1.1L12 15.8l-1.1-2.7L8.2 12l2.7-1.1z"/></symbol>
-    <symbol id="it3" viewBox="0 0 24 24"><path fill="currentColor" d="M6.2 21.6L14.6 3.3c.7-1.6 3.4-.6 2.9 1.1L10.2 22.6z"/><circle fill="currentColor" cx="15.4" cy="9.2" r="1.9"/><circle fill="currentColor" cx="11.6" cy="14.4" r="1.9"/><circle fill="currentColor" cx="17.2" cy="4.4" r="2.2"/></symbol>
-  </defs>
-</svg>
-<div id="app">
-  <header>
-    <h1>Scala 40</h1><span class="rd" id="rd"></span>
-    <button class="ib" id="bLog"></button><button class="ib" id="bSet"></button><button class="ib" id="bSound"></button><button class="ib" id="bRules"></button><button class="ib" id="bMenu"></button>
+<body class="hub">
+<main class="hubwrap">
+  <header class="hubhead">
+    <p class="kicker" data-t="kicker">Card nights at the kitchen table</p>
+    <h1>Board Games <span>with Tessa</span></h1>
+    <p class="lede" data-t="lede">Two Italian rummy games. Play the computer, pass one phone around, or send friends a link and play together.</p>
+    <div class="seg langseg" role="radiogroup" aria-label="Language"><button data-lang="en" role="radio">English</button><button data-lang="it" role="radio">Italiano</button></div>
   </header>
-  <div id="opps"></div>
-  <div id="table"></div>
-  <div id="mid">
-    <div class="pile" id="stock" role="button" tabindex="0" aria-label="Deck"></div>
-    <div class="pile" id="disc" role="button" tabindex="0" aria-label="Discard pile"></div>
-    <div id="msg" role="status" aria-live="polite"></div>
-  </div>
-  <div id="info"></div>
-  <div id="coach" hidden></div>
-  <div id="hand" aria-label="Your hand"></div>
-  <div id="actions"></div>
-</div>
-<div id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
-<!-- PeerJS: browser-to-browser connections for online play (free public broker, no server of our own) -->
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
-<script src="js/logic.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/store.js"></script>
-<script src="js/net.js"></script>
-<script src="js/app.js"></script>
+  <section class="games">
+    <a class="game" href="scala40.html">
+      <div class="fan" aria-hidden="true">
+        <div class="card blk"><div class="tl">7<span class="ts">♠</span></div><div class="ct"><span class="cs">♠</span></div></div>
+        <div class="card blk"><div class="tl">8<span class="ts">♠</span></div><div class="ct"><span class="cs">♠</span></div></div>
+        <div class="card blk"><div class="tl">9<span class="ts">♠</span></div><div class="ct"><span class="cs">♠</span></div></div>
+        <div class="card jk"><div class="tl">★</div><div class="ct">★</div><div class="jt">JOKER</div></div>
+        <div class="card red"><div class="tl">J<span class="ts">♥</span></div><div class="ct"><span class="cs">♥</span></div></div>
+      </div>
+      <h2>Scala 40</h2>
+      <p data-t="scala_d">Sets and runs, with jokers. Open with 40 points, then race to discard your last card.</p>
+      <ul class="facts"><li data-t="scala_f1">2–4 players</li><li data-t="f_daily">Daily challenge</li></ul>
+      <span class="saved" id="savedScala" hidden></span>
+      <span class="play" data-t="play">Play Scala 40</span>
+    </a>
+    <a class="game" href="machiavelli.html">
+      <div class="fan" aria-hidden="true">
+        <div class="card red"><div class="tl">5<span class="ts">♦</span></div><div class="ct"><span class="cs">♦</span></div></div>
+        <div class="card blk"><div class="tl">5<span class="ts">♣</span></div><div class="ct"><span class="cs">♣</span></div></div>
+        <div class="card red"><div class="tl">5<span class="ts">♥</span></div><div class="ct"><span class="cs">♥</span></div></div>
+        <div class="card red"><div class="tl">6<span class="ts">♥</span></div><div class="ct"><span class="cs">♥</span></div></div>
+        <div class="card red"><div class="tl">7<span class="ts">♥</span></div><div class="ct"><span class="cs">♥</span></div></div>
+      </div>
+      <h2>Machiavelli</h2>
+      <p data-t="mach_d">The table belongs to everyone. Split runs, borrow from sets and rearrange it all to fit your cards in.</p>
+      <ul class="facts"><li data-t="mach_f1">2–5 players</li><li data-t="f_rules">Four rule sets</li></ul>
+      <span class="saved" id="savedMach" hidden></span>
+      <span class="play" data-t="playm">Play Machiavelli</span>
+    </a>
+  </section>
+  <p class="hubfoot" data-t="foot">Both games: play the computer, pass and play, or online with friends. No account needed.</p>
+</main>
+<script>
+(() => {
+  const T = {
+    en: { kicker: 'Card nights at the kitchen table', lede: 'Two Italian rummy games. Play the computer, pass one phone around, or send friends a link and play together.',
+      scala_d: 'Sets and runs, with jokers. Open with 40 points, then race to discard your last card.', scala_f1: '2–4 players', f_daily: 'Daily challenge', play: 'Play Scala 40',
+      mach_d: 'The table belongs to everyone. Split runs, borrow from sets and rearrange it all to fit your cards in.', mach_f1: '2–5 players', f_rules: 'Four rule sets', playm: 'Play Machiavelli',
+      foot: 'Both games: play the computer, pass and play, or online with friends. No account needed.', saved: 'Saved game · round {n}' },
+    it: { kicker: 'Serate di carte al tavolo di cucina', lede: 'Due ramini italiani. Gioca contro il computer, passatevi un telefono o manda un link agli amici e giocate insieme.',
+      scala_d: 'Tris e scale, con i jolly. Apri con 40 punti, poi corri a scartare l’ultima carta.', scala_f1: '2–4 giocatori', f_daily: 'Sfida del giorno', play: 'Gioca a Scala 40',
+      mach_d: 'Il tavolo è di tutti. Spezza le scale, prendi dai tris e riordina tutto per far entrare le tue carte.', mach_f1: '2–5 giocatori', f_rules: 'Quattro regolamenti', playm: 'Gioca a Machiavelli',
+      foot: 'Entrambi i giochi: contro il computer, passa e gioca, o online con gli amici. Senza account.', saved: 'Partita salvata · mano {n}' }
+  };
+  const ls = k => { try { return JSON.parse(localStorage.getItem('s40_' + k)); } catch (e) { return null; } };
+  let settings = ls('settings') || {};
+  let lang = settings.lang || ((navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en');
+  function paint() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[lang][el.dataset.t]; });
+    document.querySelectorAll('[data-lang]').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    [['save', 'savedScala'], ['msave', 'savedMach']].forEach(([k, id]) => {
+      const s = ls(k), el = document.getElementById(id), v = s && !s.del && s.v;
+      el.hidden = !v; if (v) el.textContent = T[lang].saved.replace('{n}', v.round || 1);
+    });
+  }
+  document.querySelector('.langseg').addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]'); if (!b) return;
+    lang = b.dataset.lang; settings = ls('settings') || {}; settings.lang = lang;
+    try { localStorage.setItem('s40_settings', JSON.stringify(settings)); } catch (err) {}
+    paint();
+  });
+  paint();
+})();
+</script>
 </body>
 </html>
